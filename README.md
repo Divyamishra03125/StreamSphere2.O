@@ -854,6 +854,8 @@ Security mechanisms include:
 | User | Access personalized features |
 | Admin | Manage administrative workflows |
 
+Email: admin@streamsphere.local
+Password: AdminStreamSphere2025!
 ---
 
 ## 🎨 User Interface Design
