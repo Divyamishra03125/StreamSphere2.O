@@ -1,0 +1,124 @@
+/* Responsive breakpoints: 480px, 640px, 768px, 1024px, 1120px, 1280px, 1320px, 1536px */
+
+@media (min-width: 1536px) {
+  .ss-container {
+    width: min(1500px, 100%);
+  }
+}
+
+@media (max-width: 1320px) {
+  .ss-desktop-nav .ss-nav-icon {
+    display: none;
+  }
+
+  .ss-desktop-nav .ss-nav-link {
+    padding: 6px 9px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .ss-explore-layout {
+    grid-template-columns: 240px 1fr;
+  }
+}
+
+@media (max-width: 1120px) {
+  .ss-desktop-nav {
+    display: none !important;
+  }
+
+  .ss-btn.ss-mobile-menu-btn,
+  .ss-mobile-menu-btn {
+    display: inline-flex !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ss-explore-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-filters-desktop {
+    display: none;
+  }
+
+  .ss-btn.ss-mobile-filter-btn,
+  .ss-mobile-filter-btn {
+    display: inline-flex !important;
+  }
+
+  .ss-hero {
+    height: 450px;
+    min-height: 450px;
+    max-height: 450px;
+  }
+
+  .ss-hero-poster-card {
+    width: 190px;
+  }
+
+  .ss-auth-split {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ss-auth-collage {
+    display: none !important;
+  }
+
+  .ss-admin-shell {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .ss-row-scroll {
+    grid-auto-columns: minmax(162px, 178px);
+  }
+
+  .ss-row-scroll-wide {
+    grid-auto-columns: minmax(250px, 280px);
+  }
+
+  .ss-grid,
+  .ss-grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ss-hero {
+    height: auto;
+    min-height: 410px;
+    max-height: none;
+  }
+
+  .ss-hero-poster-card {
+    display: none;
+  }
+
+  .ss-hero-title {
+    font-size: clamp(1.85rem, 6vw, 2.35rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .ss-details-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ss-details-poster {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .ss-container {
+    padding: 0 14px;
+  }
+
+  .ss-grid,
+  .ss-grid-cards {
+    gap: 10px;
+  }
+}

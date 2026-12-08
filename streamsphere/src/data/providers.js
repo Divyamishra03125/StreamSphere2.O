@@ -1,0 +1,65 @@
+export const STREAMING_PROVIDERS = [
+  {
+    id: 'netflix',
+    name: 'Netflix',
+    shortCode: 'NF',
+    color: '#E50914',
+    type: 'Subscription',
+    url: 'https://www.netflix.com/',
+  },
+  {
+    id: 'prime-video',
+    name: 'Amazon Prime Video',
+    shortCode: 'PV',
+    color: '#00A8E1',
+    type: 'Subscription / Rent',
+    url: 'https://www.primevideo.com/',
+  },
+  {
+    id: 'jiohotstar',
+    name: 'JioHotstar',
+    shortCode: 'JH',
+    color: '#1D4ED8',
+    type: 'Subscription / Free',
+    url: 'https://www.hotstar.com/',
+  },
+  {
+    id: 'zee5',
+    name: 'ZEE5',
+    shortCode: 'Z5',
+    color: '#8B5CF6',
+    type: 'Subscription / Free',
+    url: 'https://www.zee5.com/',
+  },
+  {
+    id: 'sonyliv',
+    name: 'SonyLIV',
+    shortCode: 'SL',
+    color: '#06B6D4',
+    type: 'Subscription',
+    url: 'https://www.sonyliv.com/',
+  },
+  {
+    id: 'youtube',
+    name: 'YouTube Movies',
+    shortCode: 'YT',
+    color: '#EF4444',
+    type: 'Free / Rent / Buy',
+    url: 'https://www.youtube.com/movies',
+  },
+  {
+    id: 'internet-archive',
+    name: 'Internet Archive',
+    shortCode: 'IA',
+    color: '#10B981',
+    type: 'Free / Public Domain',
+    url: 'https://archive.org/details/feature_films',
+  },
+];
+
+export const REGIONS = [
+  { code: 'IN', label: 'India (IN)' },
+  { code: 'US', label: 'United States (US)' },
+  { code: 'GB', label: 'United Kingdom (UK)' },
+  { code: 'GLOBAL', label: 'Global' },
+];

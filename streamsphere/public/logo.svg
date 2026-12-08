@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none">
+  <defs>
+    <linearGradient id="ssLogoGrad" x1="4" y1="4" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <circle cx="28" cy="28" r="20" stroke="url(#ssLogoGrad)" stroke-width="3.2"/>
+  <ellipse cx="28" cy="28" rx="24" ry="9.5" transform="rotate(-24 28 28)" stroke="url(#ssLogoGrad)" stroke-width="1.8" stroke-opacity="0.78"/>
+  <circle cx="28" cy="28" r="12.5" fill="url(#ssLogoGrad)" fill-opacity="0.22"/>
+  <path d="M24 21.5L36 28L24 34.5V21.5Z" fill="#F8FAFC"/>
+  <text x="64" y="36" fill="#F8FAFC" font-family="Poppins, Inter, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.5">Stream<tspan fill="url(#ssLogoGrad)">Sphere</tspan></text>
+</svg>

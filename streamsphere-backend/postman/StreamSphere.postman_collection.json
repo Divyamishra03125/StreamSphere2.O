@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "StreamSphere Backend API",
+    "_postman_id": "streamsphere-backend-collection-v1",
+    "description": "Complete REST collection for StreamSphere Spring Boot 3.5 Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "accessToken", "value": "" },
+    { "key": "contentId", "value": "1" },
+    { "key": "assetId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Demo Viewer\",\n  \"email\": \"viewer@streamsphere.local\",\n  \"password\": \"StrongPass123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"viewer@streamsphere.local\",\n  \"password\": \"StrongPass123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/refresh" }
+        }
+      ]
+    },
+    {
+      "name": "Movies & Series",
+      "item": [
+        { "name": "List Movies", "request": { "method": "GET", "url": "{{baseUrl}}/api/movies?page=0&size=24" } },
+        { "name": "Movie Details", "request": { "method": "GET", "url": "{{baseUrl}}/api/movies/{{contentId}}" } },
+        { "name": "List Web Series", "request": { "method": "GET", "url": "{{baseUrl}}/api/series?page=0&size=24" } },
+        { "name": "Series Details", "request": { "method": "GET", "url": "{{baseUrl}}/api/series/{{contentId}}" } },
+        { "name": "Unified Search", "request": { "method": "GET", "url": "{{baseUrl}}/api/search?q=3%20Idiots&type=ALL" } }
+      ]
+    },
+    {
+      "name": "Sphere Cast, AI, Verdict & Connect",
+      "item": [
+        { "name": "Search Actor", "request": { "method": "GET", "url": "{{baseUrl}}/api/actors/search?q=salman" } },
+        {
+          "name": "Sphere AI Recommend",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/ai/recommend",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Hindi suspense thriller movies\",\n  \"limit\": 8\n}"
+            }
+          }
+        },
+        { "name": "Get Spoiler-Free Verdict", "request": { "method": "GET", "url": "{{baseUrl}}/api/verdicts/{{contentId}}" } },
+        { "name": "Get Legal Providers (IN)", "request": { "method": "GET", "url": "{{baseUrl}}/api/connect/{{contentId}}?region=IN" } }
+      ]
+    },
+    {
+      "name": "Watchlist, History & Streaming",
+      "item": [
+        {
+          "name": "Get Watchlist",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/watchlist"
+          }
+        },
+        {
+          "name": "Add to Watchlist",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/watchlist/{{contentId}}"
+          }
+        },
+        {
+          "name": "Save Watch Progress",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/history/progress",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contentId\": 1,\n  \"progressSeconds\": 120,\n  \"durationSeconds\": 600\n}"
+            }
+          }
+        },
+        {
+          "name": "Stream Byte Range 0-1023",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Range", "value": "bytes=0-1023" }],
+            "url": "{{baseUrl}}/api/stream/{{assetId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Catalogue Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/admin/catalogue/stats"
+          }
+        },
+        {
+          "name": "Trigger Sync",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/admin/catalogue/sync"
+          }
+        }
+      ]
+    }
+  ]
+}

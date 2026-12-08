@@ -1,0 +1,14 @@
+CREATE INDEX idx_contents_title ON contents (title);
+CREATE INDEX idx_contents_type_lang ON contents (content_type, original_language);
+CREATE INDEX idx_contents_release_date ON contents (release_date);
+CREATE INDEX idx_contents_release_year ON contents (release_year);
+CREATE INDEX idx_contents_popularity ON contents (popularity DESC);
+CREATE INDEX idx_contents_rating ON contents (rating DESC);
+CREATE INDEX idx_actors_name ON actors (name);
+CREATE INDEX idx_cast_credits_actor ON cast_credits (actor_id);
+CREATE INDEX idx_cast_credits_content ON cast_credits (content_id);
+CREATE INDEX idx_watchlist_user ON watchlist (user_id);
+CREATE INDEX idx_availability_content_region ON content_availability (content_id, country_code);
+CREATE INDEX idx_watch_history_user ON watch_history (user_id, last_watched_at DESC);
+CREATE INDEX idx_verdicts_content ON verdicts (content_id);
+CREATE INDEX idx_video_assets_content ON video_assets (content_id, enabled);

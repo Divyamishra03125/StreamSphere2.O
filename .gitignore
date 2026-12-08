@@ -1,0 +1,23 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+target/
+.mvn/wrapper/maven-wrapper.jar
+!/.mvn/wrapper/maven-wrapper.properties
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Video assets & logs
+videos/*.mkv
+videos/*.mp4
+*.log
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
